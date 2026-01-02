@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Picker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+
+        :root {
+            --primary: #0f766e;       
+            --primary-light: #ccfbf1; 
+            --accent: #f59e0b;        
+            --bg-page: #f0fdfa;      
+            --text-dark: #134e4a;    
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--white);
+            width: 100%;
+            max-width: 900px; 
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(15, 118, 110, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            font-size: 2rem;
+            border-bottom: 2px dashed var(--primary-light);
+            padding-bottom: 15px;
+        }
+
+        .content-wrapper {
+            display: flex;
+            gap: 40px; 
+            align-items: flex-start;
+        }
+
+        .left-panel {
+            flex: 1; 
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        #display-box {
+            background-color: var(--primary-light);
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 0 20px rgba(15, 118, 110, 0.05);
+        }
+
+        #display-box.winner-style {
+            background-color: var(--primary);
+            color: var(--white);
+            border-color: var(--accent);
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(15, 118, 110, 0.3);
+        }
+
+        #display-box span {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        #display-box.winner-style span,
+        #display-box.winner-style h2 {
+            color: var(--white);
+        }
+
+        #display-box h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+            background-color: #f8fafc;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+            background-color: var(--white);
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        #tambah {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            padding: 0 20px;
+            border: 2px solid transparent;
+        }
+
+        #tambah:hover {
+            border-color: var(--primary);
+            background-color: var(--white);
+        }
+
+        #pilihkan {
+            width: 100%;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 16px;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(15, 118, 110, 0.2);
+        }
+
+        #pilihkan:hover {
+            background-color: #115e59; 
+            transform: translateY(-2px);
+        }
+
+        #pilihkan:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .right-panel {
+            flex: 1; 
+            background-color: #f8fafc;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            height: 100%; 
+            max-height: 400px; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        .right-panel h3 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        ul {
+            list-style: none;
+            overflow-y: auto;
+            flex-grow: 1; 
+            padding-right: 5px;
+        }
+
+        li {
+            background-color: var(--white);
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            border-left: 4px solid var(--primary); 
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        li button {
+            background-color: #fee2e2;
+            color: #ef4444;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            border-radius: 8px;
+        }
+
+        li button:hover {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        ul::-webkit-scrollbar { width: 6px; }
+        ul::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 10px; }
+
+        @media (max-width: 768px) {
+            .content-wrapper {
+                flex-direction: column; 
+            }
+            .left-panel, .right-panel {
+                width: 100%;
+            }
+            .container {
+                padding: 25px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Mau Makan Apa?</h1>
+
+        <div class="content-wrapper">
+            
+            <div class="left-panel">
+                <div class="input-group">
+                    <input type="text" id="namaMakanan" placeholder="Ketik makanan di sini...">
+                    <button id="tambah" onclick="tambahMakanan()">Tambah</button>
+                </div>
+
+                <div id="display-box">
+                    <span>Klik tombol pilih di bawah</span>
+                    <h2 id="teks-hasil">???</h2>
+                </div>
+
+                <button id="pilihkan" onclick="pilihanku()">Pilihkan Untukku!</button>
+            </div>
+
+            <div class="right-panel">
+                <h3>Daftar Makanan <small style="font-size: 0.8em; color: #64748b;">(List Kamu)</small></h3>
+                <ul id="hasil"></ul>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const namaMakanan = document.getElementById('namaMakanan');
+        const hasil = document.getElementById('hasil');
+        const teksHasil = document.getElementById('teks-hasil');
+        const displayBox = document.getElementById('display-box');
+        const btnPilih = document.getElementById('pilihkan');
+        
+        let data = JSON.parse(localStorage.getItem('makanan')) || [];
+        prosesMakanan();
+
+        function tambahMakanan() {
+            let user = namaMakanan.value;
+            if (user != '') {
+                data.push(user)
+                namaMakanan.value = '';
+                namaMakanan.focus();
+                prosesMakanan();
+                local();
+            } else {
+                namaMakanan.placeholder = "Isi dulu dong!";
+                setTimeout(() => namaMakanan.placeholder = "Ketik makanan di sini...", 2000);
+            }
+        }
+
+        function prosesMakanan() {
+            let list = '';
+            data.forEach(function (makanan, index) {
+                list += `<li> ${makanan}
+                    <button onclick="hapus(${index})">Hapus</button>
+                    </li>`
+            })
+            hasil.innerHTML = list
+        }
+
+        function hapus(index) {
+            data.splice(index, 1);
+            prosesMakanan();
+            local();
+        }
+
+        function pilihanku() {
+            if (data.length === 0) {
+                teksHasil.innerText = "Data Kosong!";
+                return;
+            }
+
+            btnPilih.disabled = true;
+            btnPilih.innerText = "Sedang Mengacak...";
+            
+            displayBox.classList.remove('winner-style');
+            document.querySelector('#display-box span').innerText = "Mencari...";
+
+            let counter = 0;
+            const intervalWaktu = 100; 
+
+            const animasi = setInterval(() => {
+                const acakSementara = Math.floor(Math.random() * data.length);
+                teksHasil.innerText = data[acakSementara];
+                counter++;
+
+                if (counter > 20) {
+                    clearInterval(animasi);
+                    
+                    const pemenangIndex = Math.floor(Math.random() * data.length);
+                    const pemenang = data[pemenangIndex];
+                    
+                    teksHasil.innerText = pemenang;
+                    document.querySelector('#display-box span').innerText = "Pilihan Terbaik:";
+             
+                    displayBox.classList.add('winner-style'); 
+                    
+                    btnPilih.disabled = false;
+                    btnPilih.innerText = "Pilih Ulang";
+                }
+            }, intervalWaktu);
+        }
+
+        function local(){
+            localStorage.setItem('makanan', JSON.stringify(data));
+        }
+    </script>
+</body>
+
+</html>
